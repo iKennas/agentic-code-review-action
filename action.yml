@@ -1,0 +1,33 @@
+name: Agentic Code Review
+description: Post an LLM-generated review summary on pull requests using Google AI
+author: iKennas
+
+inputs:
+  gemini_api_key:
+    description: Google AI API key
+    required: true
+  model:
+    description: Gemini model id
+    required: false
+    default: gemini-2.0-flash
+  max_files:
+    description: Max changed files to include in context
+    required: false
+    default: "15"
+  max_diff_lines:
+    description: Max diff lines per file
+    required: false
+    default: "200"
+
+outputs:
+  review_posted:
+    description: Whether a review comment was posted
+    value: ${{ steps.review.outputs.posted }}
+
+runs:
+  using: node20
+  main: dist/index.js
+
+branding:
+  icon: search
+  color: purple
